@@ -1,0 +1,331 @@
+---
+// HowItWorks.astro
+---
+<section class="horizontal-scroll-container" id="how-it-works">
+  <div class="pin-wrap-sticky" id="pinSection">
+    <div class="pin-wrap" id="pinWrap">
+      
+      <div class="horizontal-panel intro-panel">
+        <div class="scroll-intro">
+          <h2>The Digial Ecosystem</h2>
+          <p>Here is exactly how the pieces fit together to drive real growth for your business.</p>
+          <div class="scroll-indicator">
+            <span class="text">Keep Scrolling</span>
+            <div class="arrow-right">→</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="horizontal-panel">
+        <div class="card glass-panel">
+          <div class="card-step">Step 1</div>
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="9" x2="9" y1="21" y2="9"/></svg>
+          </div>
+          <h3>1. The Foundation</h3>
+          <p>We build a beautiful, screaming-fast website. This captures people looking precisely for the <strong>products or deep intent</strong> searches related to your industry.</p>
+          <ul class="features">
+            <li>Mobile Optimized</li>
+            <li>Conversion Focused</li>
+            <li>Brand Aligned</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="horizontal-panel">
+        <div class="card glass-panel">
+          <div class="card-step">Step 2</div>
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>2. Local Discovery</h3>
+          <p>We optimize your Google Business Profile. When locals search for your services, you show up at the top of the map pack.</p>
+          <ul class="features">
+            <li>Keyword Optimized</li>
+            <li>Review Management</li>
+            <li>Weekly Updates</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="horizontal-panel">
+        <div class="card glass-panel">
+          <div class="card-step">Step 3</div>
+          <div class="card-icon">
+             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 21-3-3 3-3"/><path d="M13 18H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4"/></svg>
+          </div>
+          <h3>3. The Engine</h3>
+          <p>Your Google Listing drives traffic. Your Website converts that traffic into paying customers. It's a continuous growth loop.</p>
+          <div class="loop-visual">
+            Traffic → Trust → Conversion
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .horizontal-scroll-container {
+    position: relative;
+    background: transparent;
+  }
+  
+  .pin-wrap-sticky {
+    position: sticky;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  
+  .pin-wrap {
+    height: 100vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0 5vw;
+    will-change: transform;
+  }
+
+  .horizontal-panel {
+    min-width: 80vw;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  @media (min-width: 1024px) {
+    .horizontal-panel {
+      min-width: 50vw; /* Smaller cards on desktop so multiple are visible */
+    }
+  }
+
+  .intro-panel {
+    min-width: 100vw;
+  }
+
+  .scroll-intro {
+    max-width: 600px;
+    padding-right: 5vw;
+  }
+
+  .scroll-intro h2 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--dark-blue);
+    margin-bottom: 24px;
+    line-height: 1.1;
+  }
+
+  .scroll-intro p {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    margin-bottom: 40px;
+  }
+
+  .scroll-indicator {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 700;
+    color: var(--primary-blue);
+  }
+
+  .arrow-right {
+    font-size: 1.5rem;
+    animation: slideRight 1.5s infinite;
+  }
+
+  @keyframes slideRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+  }
+
+  .card {
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    background: rgba(255,255,255,0.6);
+  }
+
+  .card-step {
+    font-size: 0.875rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--primary-blue);
+    margin-bottom: 16px;
+  }
+
+  .card-icon {
+    margin-bottom: 24px;
+    background: var(--light-blue);
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card h3 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+  }
+
+  .card p {
+    font-size: 1.125rem;
+    color: var(--text-light);
+    margin-bottom: 32px;
+    flex-grow: 1;
+  }
+
+  .features {
+    list-style: none;
+    padding: 0;
+  }
+
+  .features li {
+    padding: 12px 0;
+    border-top: 1px solid rgba(14, 165, 233, 0.2);
+    font-weight: 600;
+    color: var(--dark-blue);
+    display: flex;
+    align-items: center;
+  }
+
+  .features li::before {
+    content: '→';
+    color: var(--primary-blue);
+    margin-right: 12px;
+  }
+
+  .loop-visual {
+    background: linear-gradient(135deg, var(--light-blue), #bae6fd);
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 800;
+    color: var(--dark-blue);
+    margin-top: auto;
+  }
+
+  /* Mobile Fallback: Native Vertical Stacking */
+  @media (max-width: 767px) {
+    .horizontal-scroll-container,
+    .pin-wrap-sticky,
+    .pin-wrap {
+      height: auto !important;
+      position: relative !important;
+      overflow: visible !important;
+      display: block !important;
+      width: 100% !important;
+    }
+    
+    .pin-wrap {
+      padding: 40px 20px !important;
+    }
+
+    .horizontal-panel {
+      min-width: 100% !important;
+      height: auto !important;
+      margin-bottom: 40px !important;
+      padding: 0 !important;
+    }
+    
+    .scroll-intro {
+      padding-right: 0;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // We only run the horizontal scroll logic if the screen is large enough.
+  // On mobile, native scrolling is usually better.
+  let mm = gsap.matchMedia();
+
+  mm.add("(min-width: 768px)", () => {
+    const pinWrap = document.querySelector("#pinWrap") as HTMLElement;
+    const pinSection = document.querySelector("#pinSection") as HTMLElement;
+    const container = document.querySelector(".horizontal-scroll-container") as HTMLElement;
+
+    if (pinWrap && pinSection && container) {
+      // Calculate how far to scroll to the left
+      const getScrollAmount = () => -(pinWrap.scrollWidth - window.innerWidth);
+
+      const tween = gsap.to(pinWrap, {
+        x: getScrollAmount,
+        ease: "none"
+      });
+
+      ScrollTrigger.create({
+        trigger: container,
+        start: "top top",
+        end: () => `+=${pinWrap.scrollWidth - window.innerWidth}`,
+        pin: true,
+        animation: tween,
+        scrub: 1,
+        invalidateOnRefresh: true
+      });
+    }
+
+    // Cleanup when media query doesn't match
+    return () => {
+      ScrollTrigger.getAll().forEach(t => t.kill());
+    };
+  });
+
+  // Mobile Animation: Vertical Fade & Float with Focus
+  mm.add("(max-width: 767px)", () => {
+    const panels = gsap.utils.toArray('.horizontal-panel, .pro-tip, .card');
+    
+    panels.forEach((panel) => {
+      // Fade and slide up as it enters
+      gsap.fromTo(panel as Element, 
+        { y: 50, opacity: 0 }, 
+        {
+          y: 0, 
+          opacity: 1,
+          duration: 0.9,
+          ease: "back.out(1.5)", // Bouncier, more fun easing
+          scrollTrigger: {
+            trigger: panel as Element,
+            start: "top 85%", // Trigger when top of element hits 85% down viewport
+            toggleActions: "play none none reverse"
+          }
+        }
+      );
+    });
+
+    // Active state highlighting for cards
+    const cards = gsap.utils.toArray('.card');
+    cards.forEach((card) => {
+      gsap.to(card as Element, {
+        scale: 1.05, // Slightly larger pop-out on mobile
+        rotation: gsap.utils.random(-2, 2), // Fun slight tilt as you scroll past
+        boxShadow: "0 20px 40px rgba(14, 165, 233, 0.25)",
+        scrollTrigger: {
+          trigger: card as Element,
+          start: "top 50%", // When card hits center of screen
+          end: "bottom 50%",
+          toggleActions: "play reverse play reverse",
+        }
+      });
+    });
+  });
+
+</script>

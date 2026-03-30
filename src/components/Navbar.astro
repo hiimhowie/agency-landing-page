@@ -1,0 +1,188 @@
+---
+// Navbar.astro
+---
+<header class="navbar-wrapper">
+  <nav class="navbar glass-panel">
+    <div class="navbar-brand">
+      <a href="#">Skyline<span class="brand-dot">.</span></a>
+    </div>
+    
+    <div class="navbar-links">
+      <a href="#hook" class="nav-link">The Reality</a>
+      <a href="#how-it-works" class="nav-link">The Engine</a>
+      <a href="#process" class="nav-link">Our Process</a>
+    </div>
+    
+    <div class="navbar-actions">
+      <a href="#cta" class="nav-btn">Let's Talk</a>
+    </div>
+
+    <button class="menu-toggle" aria-label="Toggle menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+  </nav>
+  
+  <div class="mobile-menu glass-panel">
+    <a href="#hook" class="mobile-nav-link">The Reality</a>
+    <a href="#how-it-works" class="mobile-nav-link">The Engine</a>
+    <a href="#process" class="mobile-nav-link">Our Process</a>
+    <a href="#cta" class="mobile-nav-btn">Let's Talk</a>
+  </div>
+</header>
+
+<style>
+  .navbar-wrapper {
+    position: fixed;
+    top: 24px;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 0 24px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .navbar {
+    width: 100%;
+    max-width: 1000px;
+    padding: 12px 24px;
+    border-radius: 999px; /* Floating pill */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+  }
+
+  .navbar-brand a {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--dark-blue);
+    letter-spacing: -0.02em;
+  }
+
+  .brand-dot {
+    color: var(--primary-blue);
+  }
+
+  .navbar-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    opacity: 0.8;
+    transition: opacity 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    opacity: 1;
+    color: var(--primary-blue);
+  }
+
+  .nav-btn {
+    background: var(--primary-blue);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+
+  .nav-btn:hover {
+    background: var(--dark-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+  }
+
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--dark-blue);
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .mobile-menu {
+    position: absolute;
+    top: 70px;
+    right: 24px;
+    width: 250px;
+    border-radius: 20px;
+    padding: 16px;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+
+  .mobile-menu.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .mobile-nav-link, .mobile-nav-btn {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .mobile-nav-link {
+    color: var(--text-dark);
+  }
+
+  .mobile-nav-link:hover {
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--primary-blue);
+  }
+
+  .mobile-nav-btn {
+    background: var(--primary-blue);
+    color: white;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 768px) {
+    .navbar-links, .navbar-actions {
+      display: none;
+    }
+    .menu-toggle {
+      display: block;
+    }
+    .mobile-menu {
+      display: flex; /* It is flex, but hidden by opacity/pointer-events */
+    }
+  }
+</style>
+
+<script>
+  // Simple mobile menu toggle
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('.mobile-menu');
+    
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        menu.classList.toggle('active');
+      });
+
+      // Close menu when a link is clicked
+      const links = menu.querySelectorAll('a');
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          menu.classList.remove('active');
+        });
+      });
+    }
+  });
+</script>

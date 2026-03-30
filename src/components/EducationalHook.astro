@@ -1,0 +1,134 @@
+---
+// EducationalHook.astro
+---
+<section id="hook" class="educational-hook">
+  <div class="container">
+    <div class="hook-content glass-panel">
+      <h2>Having a great business isn't enough anymore.</h2>
+      <p class="lead">
+        You can have the best service in town, but if someone searches for what you do and your competitor shows up first... they get the business.
+      </p>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="icon-wrapper">
+            <!-- Search icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3>97%</h3>
+          <p>of people learn more about a local company online than anywhere else.</p>
+        </div>
+        
+        <div class="stat-card">
+          <div class="icon-wrapper">
+            <!-- Map Pin icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>The 'Map Pack'</h3>
+          <p>The top 3 Google Business listings get 70% of the clicks.</p>
+        </div>
+      </div>
+      
+      <div class="transition-text">
+        <p>So, how do we fix this? By building your Digital Foundation. Scroll to see the playbook.</p>
+        <svg class="chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .educational-hook {
+    padding: 100px 0;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+  }
+  
+  .hook-content {
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 24px;
+    color: var(--dark-blue);
+  }
+  
+  .lead {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    max-width: 700px;
+    margin: 0 auto 60px;
+  }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-bottom: 60px;
+  }
+  
+  .stat-card {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: transform 0.3s ease;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.8);
+  }
+  
+  .icon-wrapper {
+    background: var(--light-blue);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--primary-blue);
+  }
+  
+  .stat-card h3 {
+    font-size: 2rem;
+    color: var(--primary-blue);
+    margin-bottom: 12px;
+  }
+  
+  .stat-card p {
+    color: var(--text-dark);
+    font-weight: 500;
+  }
+  
+  .transition-text {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+  
+  .chevron-down {
+    display: block;
+    margin: 16px auto 0;
+    color: var(--primary-blue);
+    animation: bounce 2s infinite ease-in-out;
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+  
+  @media (max-width: 768px) {
+    .hook-content { padding: 40px 20px; }
+  }
+</style>

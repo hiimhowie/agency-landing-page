@@ -1,0 +1,260 @@
+---
+// RealityCheck.astro
+---
+<section class="reality-check" id="reality">
+  <div class="container reality-grid">
+    
+    <div class="reality-text">
+      <h2>Where Local Business is Heading.</h2>
+      <div class="honest-letter">
+        <p>Let's have some real talk: <strong>A website is not magic.</strong> It will not instantly fix a broken business model or bad customer service.</p>
+        <p>But if you are already doing great work in the community, you need to understand that word-of-mouth is moving online. Every day, hundreds of people in your exact area are pulling out their phones and searching Google for exactly what you do.</p>
+        <p>If your competitors show up on the map and you don't... you are handing them money. They aren't necessarily better than you; they are just easier to find.</p>
+        <p>We don't build "brochures." We build automated engines that ensure when someone looks for your service, you are the obvious choice. <strong>You run the business; we handle the digital ecosystem.</strong></p>
+      </div>
+    </div>
+
+    <div class="map-visualization">
+      <div class="map-container glass-panel-dark">
+        <div class="map-ui-header">
+          <div class="search-bar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Local businesses near me...</span>
+          </div>
+        </div>
+        <div class="map-grid-bg">
+          <!-- Animated Map Pins -->
+          <div class="map-pin pin-1">
+            <div class="pin-head">
+              <span class="business-name">Competitor A</span>
+            </div>
+            <div class="pin-point"></div>
+            <div class="pulse"></div>
+          </div>
+
+          <div class="map-pin pin-2">
+            <div class="pin-head">
+               <span class="business-name">Competitor B</span>
+            </div>
+            <div class="pin-point"></div>
+            <div class="pulse"></div>
+          </div>
+
+          <div class="map-pin pin-4">
+            <div class="pin-head"><span class="business-name">Competitor C</span></div>
+            <div class="pin-point"></div>
+            <div class="pulse"></div>
+          </div>
+
+          <div class="map-pin pin-5">
+            <div class="pin-head"><span class="business-name">Competitor D</span></div>
+            <div class="pin-point"></div>
+            <div class="pulse"></div>
+          </div>
+
+          <div class="map-pin pin-6">
+            <div class="pin-head"><span class="business-name">Competitor E</span></div>
+            <div class="pin-point"></div>
+            <div class="pulse"></div>
+          </div>
+
+          <div class="map-pin pin-7">
+            <div class="pin-head"><span class="business-name">Competitor F</span></div>
+            <div class="pin-point"></div>
+            <div class="pulse"></div>
+          </div>
+
+          <div class="map-pin pin-3 brand-pin">
+            <div class="pin-head">
+               <span class="business-name highlight-name">YOU</span>
+            </div>
+            <div class="pin-point"></div>
+            <div class="pulse pulse-brand"></div>
+          </div>
+        </div>
+      </div>
+      <div class="map-caption">Don't get left off the map.</div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .reality-check {
+    padding: 120px 0;
+    position: relative;
+    background-color: var(--text-dark); /* Dark background for contrast */
+    color: var(--bg-color);
+  }
+
+  .reality-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .reality-text h2 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: #f8fafc;
+    margin-bottom: 32px;
+    line-height: 1.1;
+  }
+
+  .honest-letter {
+    font-size: 1.25rem;
+    color: #cbd5e1;
+    border-left: 4px solid var(--primary-blue);
+    padding-left: 24px;
+  }
+
+  .honest-letter p {
+    margin-bottom: 24px;
+  }
+
+  .honest-letter strong {
+    color: var(--primary-blue);
+    font-weight: 700;
+  }
+
+  .map-visualization {
+    position: relative;
+  }
+
+  .glass-panel-dark {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
+  .map-container {
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .map-ui-header {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .search-bar {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+  }
+
+  .map-grid-bg {
+    flex-grow: 1;
+    position: relative;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center center;
+    overflow: hidden;
+  }
+
+  .map-pin {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+  }
+
+  .pin-head {
+    background: #64748b;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .pin-point {
+    width: 14px;
+    height: 14px;
+    background: #ef4444; /* Google Map Red */
+    border: 2px solid white;
+    border-radius: 50%;
+    z-index: 2;
+  }
+
+  .pulse {
+    position: absolute;
+    bottom: -6px;
+    width: 24px;
+    height: 24px;
+    background: #ef4444;
+    border-radius: 50%;
+    z-index: 1;
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  /* Specific Pin Placements */
+  .pin-1 { top: 20%; left: 20%; animation: dropIn 0.5s forwards 0.5s; }
+  .pin-2 { top: 60%; right: 25%; animation: dropIn 0.5s forwards 1.2s; }
+  .pin-4 { top: 75%; left: 15%; animation: dropIn 0.5s forwards 0.8s; }
+  .pin-5 { top: 15%; right: 15%; animation: dropIn 0.5s forwards 1.6s; }
+  .pin-6 { top: 35%; right: 40%; animation: dropIn 0.5s forwards 2.1s; }
+  .pin-7 { top: 85%; left: 55%; animation: dropIn 0.5s forwards 1.9s; }
+  
+  .pin-3 { top: 45%; left: 45%; animation: dropIn 0.6s forwards 3.2s; z-index: 10; }
+
+  .brand-pin .pin-head {
+    background: var(--primary-blue);
+    transform: scale(1.2);
+    margin-bottom: 12px;
+  }
+
+  .brand-pin .pin-point {
+    background: var(--primary-blue);
+    width: 18px;
+    height: 18px;
+  }
+
+  .pulse-brand {
+    background: var(--primary-blue);
+    width: 30px;
+    height: 30px;
+    bottom: -6px;
+  }
+
+  @keyframes dropIn {
+    0% { transform: translateY(-50px); opacity: 0; }
+    70% { transform: translateY(10px); opacity: 1; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes ping {
+    75%, 100% { transform: scale(3); opacity: 0; }
+  }
+
+  .map-caption {
+    text-align: right;
+    margin-top: 16px;
+    font-size: 0.875rem;
+    color: #94a3b8;
+    font-style: italic;
+  }
+
+  @media (max-width: 992px) {
+    .reality-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+</style>

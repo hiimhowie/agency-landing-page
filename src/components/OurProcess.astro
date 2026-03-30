@@ -1,0 +1,171 @@
+---
+// OurProcess.astro
+---
+<section class="process-section" id="process">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Process</h2>
+      <p>We don't guess. We engineer results based on data.</p>
+    </div>
+
+    <div class="timeline">
+      
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content glass-panel">
+          <h3>1. Research Local Competitors</h3>
+          <p>We analyze the top-ranking businesses in your specific niche and area to find out exactly what Google is rewarding them for.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content glass-panel">
+          <h3>2. Study Winning Designs</h3>
+          <p>We identify the exact website structures and calls-to-action that are currently converting visitors into customers for your competitors.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content glass-panel">
+          <h3>3. Implement & Optimize</h3>
+          <p>We build a superior website and fully optimize your Google Profile, ensuring you beat the local standard of quality.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content glass-panel">
+          <h3>4. Track & Iterate</h3>
+          <p>Once live, we monitor traffic, link clicks, and map directions to ensure the engine is humming and leads are flowing.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .process-section {
+    padding: 120px 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: var(--dark-blue);
+    margin-bottom: 16px;
+  }
+
+  .section-header p {
+    font-size: 1.25rem;
+    color: var(--text-light);
+  }
+
+  .timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--primary-blue), var(--dark-blue), transparent);
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 60px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .timeline-marker {
+    width: 16px;
+    height: 16px;
+    background: white;
+    border: 4px solid var(--primary-blue);
+    border-radius: 50%;
+    position: absolute;
+    left: 17px;
+    top: 24px;
+    box-shadow: 0 0 0 8px rgba(14, 165, 233, 0.2);
+    z-index: 2;
+  }
+
+  .timeline-content {
+    margin-left: 60px;
+    padding: 32px 40px;
+    width: 100%;
+    transition: transform 0.3s ease;
+  }
+
+  .timeline-content:hover {
+    transform: scale(1.02);
+  }
+
+  .timeline-content h3 {
+    font-size: 1.5rem;
+    color: var(--primary-blue);
+    margin-bottom: 12px;
+  }
+
+  .timeline-content p {
+    color: var(--text-dark);
+    font-size: 1.125rem;
+  }
+
+  @media (max-width: 768px) {
+    .timeline::before {
+      left: 15px;
+    }
+    .timeline-marker {
+      left: 8px;
+    }
+    .timeline-content {
+      margin-left: 40px;
+      padding: 24px;
+    }
+    .timeline-item {
+      gap: 20px;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  
+  gsap.registerPlugin(ScrollTrigger);
+
+  const items = document.querySelectorAll('.timeline-item');
+  
+  items.forEach((item, index) => {
+    gsap.to(item, {
+      scrollTrigger: {
+        trigger: item,
+        start: "top 80%",
+        toggleActions: "play none none reverse"
+      },
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+      ease: "power2.out",
+      delay: index * 0.1
+    });
+  });
+</script>

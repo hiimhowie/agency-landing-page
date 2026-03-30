@@ -1,0 +1,136 @@
+---
+// CTA.astro
+---
+<footer class="cta-section" id="cta">
+  <div class="blob blob-cta"></div>
+  <div class="container container-cta">
+    <div class="cta-content glass-panel">
+      <h2>Let's build the puzzle for you.</h2>
+      <p>If you're ready to stop guessing and start dominating your local area, we're ready to get to work.</p>
+      <p class="pricing-whisper">Partnerships starting at $100k JMD</p>
+      
+      <div class="action-buttons">
+        <a href="mailto:hello@skylinedigital.example" class="btn btn-primary">Start a Conversation</a>
+        <a href="#hook" class="btn btn-secondary">Review the Strategy</a>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; {new Date().getFullYear()} Skyline Digital. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .cta-section {
+    padding: 120px 0 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blob-cta {
+    background: var(--dark-blue);
+    width: 60vw;
+    height: 60vw;
+    bottom: -30%;
+    right: -10%;
+    border-radius: 50%;
+    position: absolute;
+    filter: blur(100px);
+    opacity: 0.4;
+    z-index: -1;
+  }
+
+  .container-cta {
+    position: relative;
+    z-index: 10;
+  }
+
+  .cta-content {
+    background: rgba(255, 255, 255, 0.85); /* Slightly less transparent for footer readability */
+    padding: 80px 40px;
+    text-align: center;
+    border-radius: 32px;
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--dark-blue);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+
+  .pricing-whisper {
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--primary-blue);
+    margin: 0 auto 48px;
+    opacity: 0.9;
+  }
+
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 80px;
+  }
+
+  .btn {
+    padding: 16px 36px;
+    font-weight: 700;
+    font-size: 1.125rem;
+    border-radius: 999px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .btn-primary {
+    background: var(--primary-blue);
+    color: white;
+    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(14, 165, 233, 0.5);
+    background: #0284c7;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+  }
+
+  .btn-secondary:hover {
+    background: var(--light-blue);
+    transform: translateY(-4px);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 32px;
+  }
+
+  .footer-bottom p {
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .cta-content { padding: 60px 20px; }
+    .action-buttons { flex-direction: column; }
+    .btn { width: 100%; text-align: center; }
+  }
+</style>

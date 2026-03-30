@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import EducationalHook from '../components/EducationalHook.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import ConnectionImages from '../components/ConnectionImages.astro';
+import OurProcess from '../components/OurProcess.astro';
+import RealityCheck from '../components/RealityCheck.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<Layout>
+	<div class="blob blob-1"></div>
+	<div class="blob blob-2"></div>
+	
+	<main>
+        <Navbar />
+		<Hero />
+		<EducationalHook />
+		<HowItWorks />
+		<ConnectionImages />
+		<OurProcess />
+		<RealityCheck />
+		<CTA />
+        <Footer />
+	</main>
+</Layout>
+
+<style>
+	main {
+		width: 100%;
+		position: relative;
+		overflow-x: hidden;
+	}
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Parallax background blobs
+  gsap.to(".blob-1", {
+    y: -300,
+    ease: "none",
+    scrollTrigger: {
+      trigger: "body",
+      start: "top top",
+      end: "bottom bottom",
+      scrub: 1
+    }
+  });
+
+  gsap.to(".blob-2", {
+    y: -500,
+    ease: "none",
+    scrollTrigger: {
+      trigger: "body",
+      start: "top top",
+      end: "bottom bottom",
+      scrub: 2
+    }
+  });
+</script>

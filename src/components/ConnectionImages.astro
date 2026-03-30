@@ -1,0 +1,107 @@
+---
+// ConnectionImages.astro
+---
+<section class="connections-section">
+  <div class="container">
+    <div class="text-center top-text">
+       <h2>Community is everything.</h2>
+       <p>This isn't just about clicks and algorithms. It's about getting real people through your doors to shake your hand.</p>
+    </div>
+
+    <div class="images-grid">
+      <div class="image-card left-image glass-panel">
+        <img src="/images/handshake.png" alt="Jamaican business owners connecting and shaking hands outside their storefront" />
+        <div class="image-caption">Building local partnerships</div>
+      </div>
+      
+      <div class="image-card right-image glass-panel">
+        <img src="/images/cafe.png" alt="Jamaican cafe owner happily handing coffee to a customer" />
+        <div class="image-caption">Serving the community</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .connections-section {
+    padding: 80px 0 120px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .top-text {
+    text-align: center;
+    margin-bottom: 60px;
+    max-width: 700px;
+    margin-inline: auto;
+  }
+
+  .top-text h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--dark-blue);
+    margin-bottom: 16px;
+  }
+  
+  .top-text p {
+    font-size: 1.25rem;
+    color: var(--text-light);
+  }
+
+  .images-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .image-card {
+    padding: 16px;
+    border-radius: 24px;
+    transition: transform 0.4s ease;
+  }
+
+  .image-card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+  }
+
+  .image-caption {
+    text-align: center;
+    padding-top: 16px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    font-size: 1.1rem;
+  }
+
+  .left-image {
+    transform: translateY(20px) rotate(-2deg);
+  }
+
+  .right-image {
+    transform: translateY(-20px) rotate(2deg);
+  }
+
+  .left-image:hover {
+    transform: translateY(10px) rotate(0deg) scale(1.02);
+  }
+
+  .right-image:hover {
+    transform: translateY(-30px) rotate(0deg) scale(1.02);
+  }
+
+  @media (max-width: 768px) {
+    .images-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .left-image, .right-image {
+      transform: none;
+    }
+    .image-card img {
+      height: 300px;
+    }
+  }
+</style>
